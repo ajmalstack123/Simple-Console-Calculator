@@ -1,0 +1,54 @@
+//Project no 1 Calculator:
+#include <iostream>
+int main()
+{
+	char op{};
+	double num1{};
+	double num2{};
+	double result{};
+	std::string choice{};
+	do {
+		std::cout << "**************CALCULATOR**************\n";
+		std::cout << "Select Either(+,-,*,/): ";
+		std::cin >> op;
+
+		std::cout << "Enter Number1: ";
+		std::cin >> num1;
+
+		std::cout << "Enter Number2: ";
+		std::cin >> num2;
+
+		switch (op) {
+		case '+':
+			result = num1 + num2;
+			std::cout << "The Sum Of Nums is: " << result << '\n';
+			break;
+		case '-':
+			result = num1 - num2;
+			std::cout << "The Substraction Of Nums is: " << result << '\n';
+			break;
+		case '*':
+			result = num1 * num2;
+			std::cout << "The Multiplication Of Nums is: " << result << '\n';
+			break;
+		case '/':
+			if (num2 == 0) {
+				std::cerr << "Invalid Number must bhi greater then 0.!\n";
+				break;
+			}
+			result = num1 / num2;
+			std::cout << "The Division Of Nums is: " << result << '\n';
+			break;
+		default:
+			std::cout << "The invalid input❌\n";
+			break;
+		}
+
+		std::cout << "**************************************\n";
+
+		std::cout << "Do you want to continue other calculations: yes or no:";
+		std::cin >> choice;
+	} while (choice == "YES" || choice == "yes");
+
+	return 0;
+}
